@@ -1,0 +1,75 @@
+/* Readable lightweight service pages, coordinated with the main WMT website. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body.seo-body{margin:0;background:#f9faf6;color:#1b2b35;font-family:"WMT DM Sans","Noto Sans Devanagari","Segoe UI",Arial,sans-serif;line-height:1.65}
+.seo-body h1,.seo-body h2{font-family:"WMT Playfair",Georgia,"Noto Serif Devanagari",serif;font-weight:600;line-height:1.13;letter-spacing:-.025em;color:#142d3e}
+.seo-body[lang=hi] h1,html[lang=hi] .seo-body h1,html[lang=hi] .seo-body h2{font-family:"Noto Sans Devanagari","WMT DM Sans",Arial,sans-serif;letter-spacing:0;line-height:1.35;font-weight:730}
+.seo-body h1{font-size:clamp(2.2rem,4.5vw,4.2rem);margin:12px 0 20px}
+.seo-body h2{font-size:clamp(1.65rem,2.9vw,2.65rem);margin:0 0 22px}
+.seo-body h3{font-size:1.08rem;color:#233e39;font-weight:750;line-height:1.4;margin:0 0 10px}
+.seo-body p{margin:0;color:#4c615f;line-height:1.72}
+.seo-body a{color:#0b735e}
+.seo-wrap{max-width:1210px;margin:auto;padding:0 28px}
+.seo-header{background:#fffdf8;border-bottom:1px solid #dbe5db}
+.seo-nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.seo-brand{display:flex;align-items:center;gap:11px;flex:none;text-decoration:none;color:#153b36!important}
+.seo-brand strong{display:block;font-size:.98rem;font-weight:800;letter-spacing:.005em;line-height:1.35}
+.seo-brand small{font-size:.65rem;color:#596e65;font-weight:600;display:block;line-height:1.4}
+.seo-brand img{display:block;width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #dae6d9}
+.seo-nav nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:17px}
+.seo-nav nav a{color:#233a37;font-weight:700;text-decoration:none;font-size:.83rem;white-space:nowrap}
+.seo-nav nav a:hover{text-decoration:underline;color:#0d775e}
+.seo-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#0e755f!important;color:#fff!important;border:1px solid #096951;border-radius:10px;font-size:.92rem;line-height:1.35;font-weight:750;text-decoration:none;padding:14px 22px;white-space:normal;box-shadow:0 5px 14px #12382d15;transition:background .2s}
+.seo-btn:hover{background:#075b4a!important}
+.seo-plain-link{font-weight:750;text-decoration:none}
+.seo-plain-link:hover{text-decoration:underline}
+.seo-hero{padding:30px 0 54px;background:radial-gradient(ellipse at 81% 0,#e9edda 0,transparent 57%),linear-gradient(140deg,#fdfbf4,#e7f0e8);border-bottom:1px solid #dce6dc}
+.seo-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.79rem;color:#61716c;margin-bottom:39px}
+.seo-crumbs a{font-weight:700}
+.seo-eyebrow{font-weight:800;color:#167d64;font-size:.72rem;letter-spacing:.095em;text-transform:uppercase}
+.seo-hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(265px,.8fr);gap:48px;align-items:center}
+.seo-hero-grid>div>p,.seo-hero>.seo-wrap>p{font-size:clamp(1rem,1.35vw,1.15rem);max-width:760px;margin:0 0 26px}
+.seo-price{background:#fffdfa;border:1px solid #d5e4d4;border-radius:18px;padding:29px;box-shadow:0 14px 32px #1e483515;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.seo-price strong{font-size:clamp(1.75rem,3.2vw,2.6rem);color:#0d6a56;line-height:1.2;letter-spacing:-.03em}
+.seo-price p{font-size:.88rem;margin:9px 0 0}
+.seo-price .seo-btn{align-self:stretch}
+.seo-icon{width:55px;height:55px;display:grid;place-items:center;color:#11745e;background:linear-gradient(145deg,#f2f9f0,#dbeee0);border:1px solid #cfe5d6;border-radius:14px}
+.seo-icon svg{width:30px;height:30px}
+.seo-main{padding-top:45px;padding-bottom:48px}
+.seo-content-section,.seo-faq,.seo-related{margin-bottom:45px}
+.seo-content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seo-content-grid article{padding:24px;border:1px solid #dbe7db;border-radius:15px;background:#fff;box-shadow:0 5px 15px #224e3805}
+.seo-content-grid article p{font-size:.96rem}
+.seo-content-grid article h3{display:flex;gap:9px;align-items:center}
+.seo-content-grid article h3:before{content:"";width:5px;height:22px;flex:none;background:#97bda1;border-radius:3px}
+.seo-faq details{background:#fff;border:1px solid #dce6db;border-radius:12px;margin-bottom:9px;padding:17px 20px}
+.seo-faq summary{cursor:pointer;color:#284139;font-weight:750}
+.seo-faq details p{padding-top:12px;font-size:.94rem}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seo-related-grid a{display:flex;align-items:center;gap:11px;border:1px solid #d5e5d7;border-radius:13px;padding:15px;text-decoration:none;background:#f0f6ed;color:#214b3f}
+.seo-related-grid a:hover{background:#e2efe3}
+.seo-related-grid a span{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none;background:#e0eee3;color:#157c63}
+.seo-related-grid a svg{width:23px;height:23px}
+.seo-related-grid a strong{font-size:.91rem}
+.seo-related-grid i{font-style:normal;margin-left:auto;color:#0e755f}
+.seo-cta{background:linear-gradient(125deg,#163a40,#114a43);border:1px solid #214c45;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:34px;border-radius:18px}
+.seo-cta h2{color:#fff7df;margin-bottom:10px;font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.seo-cta p{color:#dbebe0;max-width:760px;font-size:.94rem}
+.seo-cta .seo-btn{background:#e9d7ad!important;color:#193e37!important;border-color:#ebdaae;flex:none}
+.seo-footer{background:#112e35;color:#fff;padding:32px 0 28px}
+.seo-footer .seo-wrap>div{margin-bottom:14px}
+.seo-footer strong{letter-spacing:.04em;font-size:.92rem}
+.seo-footer p{color:#d2e0d9;font-size:.85rem}
+.seo-footer a{display:inline-block;color:#e8f2e9;margin-right:18px;font-size:.86rem;font-weight:600;text-decoration:underline}
+.seo-footer .seo-small{font-size:.76rem;margin:10px 0}
+.seo-article-lead{display:block;max-width:890px}
+.seo-byline{font-size:.85rem;color:#5e7368;font-weight:650}
+.seo-guide-card .seo-icon{margin-bottom:14px}
+.seo-guide-card h3 a{color:#254b3d;text-decoration:none}
+.seo-guide-card h3 a:hover{text-decoration:underline}
+.seo-guide-card .seo-plain-link{display:inline-block;margin-top:16px}
+.seo-skip{position:absolute;left:-9999px;top:5px;background:#fff;padding:8px;z-index:9999}.seo-skip:focus{left:10px}
+.seo-body a:focus-visible,.seo-body summary:focus-visible{outline:3px solid #c19f4e;outline-offset:4px}
+@media(max-width:900px){.seo-nav{flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}.seo-nav nav{order:3;flex:1 0 100%;justify-content:flex-start;gap:14px}.seo-hero-grid{gap:29px}.seo-hero{padding-bottom:40px}.seo-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.seo-wrap{padding-left:18px;padding-right:18px}.seo-nav{min-height:0;gap:10px}.seo-brand small{font-size:.56rem}.seo-brand strong{font-size:.82rem}.seo-header .seo-btn{font-size:.75rem;padding:10px 12px}.seo-brand img{width:40px;height:40px}.seo-nav nav{gap:14px;padding-top:2px}.seo-nav nav a{font-size:.76rem}.seo-hero{padding:23px 0 35px}.seo-crumbs{margin-bottom:24px}.seo-hero-grid,.seo-content-grid,.seo-related-grid{grid-template-columns:1fr;gap:15px}.seo-hero-grid{gap:24px}.seo-price{padding:20px;gap:13px}.seo-main{padding-top:31px;padding-bottom:30px}.seo-content-section,.seo-faq,.seo-related{margin-bottom:30px}.seo-content-grid article{padding:19px}.seo-cta{align-items:flex-start;flex-direction:column;padding:23px}.seo-cta .seo-btn{width:100%}.seo-footer a{margin-right:14px}.seo-body h1{font-size:2.25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.seo-btn{transition:none}}
