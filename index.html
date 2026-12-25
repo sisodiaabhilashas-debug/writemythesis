@@ -237,7 +237,7 @@ search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();l
 form.addEventListener('submit',e=>{e.preventDefault();const digits=phone.value.replace(/[\s()-]/g,'');if(!/^\+[1-9]\d{6,14}$/.test(digits)){phone.setCustomValidity('Enter a valid international phone number with country code.');phone.reportValidity();return;}phone.setCustomValidity('');const d=new FormData(form);const labels=[['name','Name'],['country','Country / territory'],['phone','Phone'],['email','Email'],['service','Service'],['university','University / institution'],['subject','Subject / stream'],['project_title','Project title'],['requirements','Specific requirements']];const msg='Hello Write My Thesis, I would like to discuss my research project.\n\n'+labels.filter(([key])=>d.has(key)).map(([key,label])=>label+': '+(String((key==='country'?country.options[country.selectedIndex].text:d.get(key))||'').trim()||'Not specified')).join('\n');if(e.submitter?.value==='email'){location.href='mailto:writemythesis28@gmail.com?subject='+encodeURIComponent('Project enquiry - '+d.get('service'))+'&body='+encodeURIComponent(msg);status.textContent='Your email draft is ready. Please send it in your email app.';}else{const url='https://wa.me/918349479477?text='+encodeURIComponent(msg);status.textContent='Your WhatsApp message is ready. Please send it in WhatsApp.';location.href=url;}});
 })();
 </script>
-<elevenlabs-convai agent-id="agent_9401k5zhepdcfyqtcey5218h51s1"></elevenlabs-convai>
-<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+
+
 </body>
 </html>
