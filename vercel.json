@@ -39,5 +39,29 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "writemythesis\\.co\\.in"
+        }
+      ],
+      "destination": "https://www.writemythesis.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.writemythesis\\.co\\.in"
+        }
+      ],
+      "destination": "https://www.writemythesis.in/:path*",
+      "permanent": true
+    }
   ]
 }
