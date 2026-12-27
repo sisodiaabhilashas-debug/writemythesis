@@ -1,7 +1,8 @@
 (() => {
   'use strict';
   const ID = 'G-8HDSQ1WMCC';
-  const KEY = 'wmt-analytics-choice-v1';
+  const KEY = 'wmt-analytics-choice-v2';
+  const PREVIOUS_KEY = 'wmt-analytics-choice-v1';
   const CLARITY_KEY = 'wmt-clarity-choice-v1';
   const CLARITY_ID = 'zzm5ubrmge';
   const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
@@ -65,6 +66,38 @@
     tag.id = 'wmt-google-analytics-tag';
     document.head.appendChild(tag);
   }
+  // Contact initiation only, never a confirmed lead or message delivery.
+  // Never pass a link, query string, form value, or user identifier to GA4.
+  function trackContact(eventName, channel, source) {
+    if (choice !== 'allow' || !started || window[OFF] || typeof window.gtag !== 'function') return;
+    try {
+      window.gtag('event', eventName, {
+        contact_method:channel, contact_source:source,
+        page_location:safeLocation(), page_referrer:safeReferrer(), page_title:document.title
+      });
+    } catch (_) {} // Analytics must not interfere with enquiries.
+  }
+  document.addEventListener('click', function (event) {
+    if (!event.isTrusted || event.defaultPrevented) return;
+    const link = event.target && event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    let url;
+    try { url = new URL(link.href, location.origin); } catch (_) { return; }
+    if (url.protocol === 'mailto:') {
+      trackContact('email_click', 'email', 'direct_link');
+    } else if (url.protocol === 'tel:') {
+      trackContact('phone_click', 'phone', 'direct_link');
+    } else if (url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(url.hostname)) {
+      trackContact('whatsapp_click', 'whatsapp', 'direct_link');
+    }
+  });
+  document.addEventListener('wmt-enquiry-intent', function (event) {
+    // The form emits this only after its existing validation succeeds.
+    const channel = event.detail && event.detail.channel;
+    if (channel === 'whatsapp' || channel === 'email') {
+      trackContact('enquiry_intent', channel, 'enquiry_form');
+    }
+  });
   // Clarity is limited to public doctoral content, not enquiry or project pages.
   const CLARITY_PATHS = new Set(['/phd-thesis-support', '/guides/phd-thesis-structure',
     '/guides/phd-research-proposal']);
@@ -147,7 +180,7 @@
     label.append(input, document.createTextNode(labelText));
     return {label, input};
   }
-  const gaOption = makeChoice('wmt-opt-ga', 'Allow Google Analytics (page visits and traffic sources)');
+  const gaOption = makeChoice('wmt-opt-ga', 'Allow Google Analytics (page visits, traffic sources and contact actions)');
   const clOption = makeChoice('wmt-opt-clarity', 'Allow Microsoft Clarity (I am 18 or older)');
   const info = document.createElement('p');
   info.className = 'wmt-consent-details';
@@ -229,6 +262,8 @@
     if (details && details.tagName === 'DETAILS') details.open = true;
   }
   choice = readChoice(KEY);
+  // The expanded GA4 purpose requires a fresh opt-in; preserve a prior refusal.
+  if (choice === null && readChoice(PREVIOUS_KEY) === 'deny') choice = 'deny';
   clarityChoice = readChoice(CLARITY_KEY);
   if (choice === 'allow') startAnalytics(); else window[OFF] = true;
   if (clarityChoice === 'allow') startClarity(); else if (clarityChoice === 'deny') expireClarityCookies();
