@@ -1,0 +1,46 @@
+name: IndexNow production notifications
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'vercel.json'
+      - '.github/scripts/indexnow.py'
+      - '.github/workflows/indexnow.yml'
+  # Retry interrupted or failed deliveries, without resubmitting unchanged pages.
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      test_homepage:
+        description: 'Also submit the canonical homepage for a manual test'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: wmt-indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sisodiaabhilashas-debug/writemythesis'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out full production history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify live changes and notify IndexNow
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TEST_HOMEPAGE: ${{ inputs.test_homepage || false }}
+        run: python3 .github/scripts/indexnow.py
